@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웰스 FA 모닝톡</title>
+    
+    <meta property="og:title" content="☀️ 웰스 FA 모닝톡">
+    <meta property="og:description" content="오늘의 공지, 축하 명단, 일정을 확인하세요!">
+    <meta property="og:image" content="promo.jpg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f3f4f6; }
+        .gradient-header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .card-shadow { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        /* 수정 가능한 영역 표시 (마우스 올렸을 때만) */
+        [contenteditable="true"]:hover { outline: 2px dashed #cbd5e1; border-radius: 4px; cursor: text; }
+        [contenteditable="true"]:focus { outline: 2px solid #3b82f6; background-color: #f0f9ff; }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md bg-white rounded-2xl overflow-hidden card-shadow relative">
+        
+        <!-- 상단 헤더 -->
+        <div class="gradient-header p-8 text-white text-center">
+            <div class="flex justify-center mb-3">
+                <i class="fas fa-sun text-4xl text-yellow-300 animate-pulse"></i>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight mb-1">웰스 FA 모닝톡</h1>
+            <!-- 날짜도 수정 가능하게 변경 -->
+            <p class="text-blue-100 text-sm opacity-90 outline-none" id="current-date" contenteditable="true"></p>
+        </div>
+
+        <!-- 1. 공지사항 -->
+        <div class="p-6 border-b border-gray-100 bg-blue-50">
+            <div class="flex items-center mb-3">
+                <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center mr-3 shadow-sm">
+                    <i class="fas fa-bullhorn text-white text-sm"></i>
+                </div>
+                <h2 class="text-lg font-bold text-gray-800">공지사항</h2>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm text-gray-700 text-sm leading-relaxed outline-none" contenteditable="true">
+                <span class="font-bold text-blue-600 mr-1">[알림]</span>
+                오늘 오전 10시 지점 회의가 있습니다. 전원 참석 부탁드립니다.
+                <br>(내용을 클릭해서 수정하세요)
+            </div>
+        </div>
+
+        <!-- 2. 축하합니다 명단 -->
+        <div class="p-6 border-b border-gray-100">
+            <div class="flex items-center mb-4">
+                <div class="w-9 h-9 rounded-full bg-red-500 flex items-center justify-center mr-3 shadow-sm">
+                    <i class="fas fa-trophy text-white text-sm"></i>
+                </div>
+                <h2 class="text-lg font-bold text-gray-800">축하합니다! 🎉</h2>
+            </div>
+            
+            <div class="bg-red-50 rounded-xl p-4 border border-red-100">
+                <p class="text-[10px] text-red-400 mb-3 font-bold text-center tracking-widest uppercase">Contract Celebration</p>
+                
+                <!-- 여기부터 명단: 클릭해서 수정 가능 -->
+                <ul class="space-y-3 outline-none" id="congrats-list-top" contenteditable="true">
+                    <li class="flex justify-between items-center bg-white p-3 rounded-lg shadow-sm">
+                        <span class="font-bold text-gray-800">홍길동 FA</span>
+                        <span class="text-sm font-bold text-blue-600">종신보험 입금</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-white p-3 rounded-lg shadow-sm">
+                        <span class="font-bold text-gray-800">김철수 FA</span>
+                        <span class="text-sm font-bold text-blue-600">건강보험 입금</span>
+                    </li>
+                </ul>
+
+                <!-- 숨겨진 명단 -->
+                <ul class="space-y-3 mt-3 hidden outline-none" id="congrats-list-more" contenteditable="true">
+                    <li class="flex justify-between items-center bg-white/60 p-3 rounded-lg">
+                        <span class="font-bold text-gray-700 text-sm">이영희 FA</span>
+                        <span class="text-xs text-gray-500 text-right">실손보험</span>
+                    </li>
+                </ul>
+
+                <button onclick="toggleCongrats()" id="congrats-btn" class="w-full mt-4 py-2 text-red-500 text-xs font-bold hover:underline transition">
+                    더 보기 (전체 명단) <i class="fas fa-chevron-down ml-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. 주요일정 -->
+        <div class="p-6 border-b border-gray-100">
+            <div class="flex items-center mb-4">
+                <div class="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center mr-3 shadow-sm">
+                    <i class="far fa-calendar-alt text-white text-sm"></i>
+                </div>
+                <h2 class="text-lg font-bold text-gray-800">주요 일정</h2>
+            </div>
+
+            <!-- 일정 목록: 클릭해서 수정 가능 -->
+            <div class="space-y-4 outline-none" contenteditable="true">
+                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                    <div class="w-10 text-center font-bold text-emerald-600 border-r border-gray-200 mr-3">24</div>
+                    <div class="text-sm text-gray-700 font-medium">지점 정기 교육 (09:00)</div>
+                </div>
+                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                    <div class="w-10 text-center font-bold text-red-500 border-r border-gray-200 mr-3">31</div>
+                    <div class="text-sm text-gray-900 font-bold">5월 마감 시한 (17:00)</div>
+                </div>
+            </div>
+
+            <button onclick="toggleSchedule()" class="w-full mt-4 py-2 border border-emerald-200 text-emerald-600 text-xs font-bold rounded-xl hover:bg-emerald-50 transition">
+                <i class="far fa-calendar-check mr-1"></i> 월간 전체 일정 확인
+            </button>
+            <div id="full-schedule" class="hidden mt-4 animate-fadeIn">
+                <img src="calendar.jpg" class="w-full rounded-lg shadow-md" onerror="this.src='https://placehold.co/600x800?text=달력+이미지를+업로드하세요';">
+            </div>
+        </div>
+
+        <!-- 4. 이 달의 프로모션 -->
+        <div class="p-6 bg-slate-50">
+            <div class="flex items-center mb-4">
+                <div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center mr-3 shadow-sm">
+                    <i class="fas fa-star text-white text-sm"></i>
+                </div>
+                <h2 class="text-lg font-bold text-gray-800">이 달의 프로모션</h2>
+            </div>
+
+            <div class="bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-sm relative">
+                <div class="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">SPECIAL</div>
+                <!-- 프로모션 텍스트도 수정 가능 -->
+                <div contenteditable="true" class="outline-none">
+                    <h3 class="text-blue-900 font-bold text-lg mb-2">Summer 챌린지 1차</h3>
+                    <p class="text-xs text-gray-500 mb-4 leading-relaxed">조기 달성 시 현금 시책 및 해외 연수권 제공</p>
+                </div>
+                
+                <button onclick="togglePromotion()" id="promo-btn" class="w-full py-3 bg-amber-400 text-white font-bold rounded-xl hover:bg-amber-500 transition shadow-md flex justify-center items-center gap-2">
+                    <span>상세 프로모션 보기</span>
+                    <i class="fas fa-image"></i>
+                </button>
+
+                <div id="promotion-detail" class="hidden mt-4 animate-fadeIn">
+                    <!-- 업로드하신 파일명(IMG_3813.jpg)으로 수정했습니다 -->
+                    <img src="IMG_3813.jpg" alt="프로모션 상세" class="w-full rounded-xl shadow-lg border border-gray-100" 
+                         onerror="this.src='https://placehold.co/600x900?text=IMG_3813.jpg+파일을+업로드해주세요';">
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gray-900 text-gray-500 p-6 text-center text-[10px] tracking-widest">
+            <p>WELLS FINANCIAL ADVISOR GROUP</p>
+        </div>
+    </div>
+
+    <script>
+        const today = new Date();
+        document.getElementById('current-date').textContent = today.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+
+        function toggleCongrats() {
+            const list = document.getElementById('congrats-list-more');
+            const btn = document.getElementById('congrats-btn');
+            list.classList.toggle('hidden');
+            btn.innerHTML = list.classList.contains('hidden') ? '더 보기 (전체 명단) <i class="fas fa-chevron-down ml-1"></i>' : '접기 <i class="fas fa-chevron-up ml-1"></i>';
+        }
+
+        function toggleSchedule() {
+            document.getElementById('full-schedule').classList.toggle('hidden');
+        }
+
+        function togglePromotion() {
+            const detail = document.getElementById('promotion-detail');
+            const btn = document.getElementById('promo-btn').querySelector('span');
+            detail.classList.toggle('hidden');
+            btn.textContent = detail.classList.contains('hidden') ? '상세 프로모션 보기' : '이미지 닫기';
+        }
+    </script>
+</body>
+</html>
